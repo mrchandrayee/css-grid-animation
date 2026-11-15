@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050914">
+  <title>CSS Grid Animation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <p class="eyebrow">MOTION LAB / CSS EXPERIMENTS</p>
+      <h1>CSS Grid Animation</h1>
+      <p class="intro">Five playful grid interactions built with CSS keyframes and a little JavaScript.</p>
+    </header>
+
+    <section class="demo-card">
+      <div class="section-heading">
+        <div><span class="index">01</span><h2>Ripple Effect</h2></div>
+        <span class="tag">CSS KEYFRAMES</span>
+      </div>
+      <div class="demo-stage">
+        <div class="grid ripple-grid" aria-label="Ripple animation grid">
+          <div class="tile ripple"></div><div class="tile ripple"></div><div class="tile ripple"></div>
+          <div class="tile ripple"></div><div class="tile ripple"></div><div class="tile ripple"></div>
+          <div class="tile ripple"></div><div class="tile ripple"></div><div class="tile ripple"></div>
+        </div>
+      </div>
+      <pre class="code"><code>.ripple {
+  animation: ripple 1.5s infinite;
+}
+
+@keyframes ripple {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <div class="section-heading">
+        <div><span class="index">02</span><h2>Snake Motion</h2></div>
+        <span class="tag">CSS KEYFRAMES</span>
+      </div>
+      <div class="demo-stage">
+        <div class="grid snake-grid" aria-label="Snake motion grid">
+          <div class="tile snake"></div><div class="tile snake"></div><div class="tile snake"></div>
+          <div class="tile snake"></div><div class="tile snake"></div><div class="tile snake"></div>
+          <div class="tile snake"></div><div class="tile snake"></div><div class="tile snake"></div>
+        </div>
+      </div>
+      <pre class="code"><code>.snake {
+  animation: snake 1s infinite;
+}
+
+@keyframes snake {
+  50% {
+    transform: translateX(15px);
+  }
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <div class="section-heading">
+        <div><span class="index">03</span><h2>3D Flip</h2></div>
+        <span class="tag">3D TRANSFORM</span>
+      </div>
+      <div class="demo-stage flip-stage">
+        <div class="grid flip-grid" aria-label="3D flip grid">
+          <div class="tile flip"></div><div class="tile flip"></div><div class="tile flip"></div>
+          <div class="tile flip"></div><div class="tile flip"></div><div class="tile flip"></div>
+          <div class="tile flip"></div><div class="tile flip"></div><div class="tile flip"></div>
+        </div>
+      </div>
+      <pre class="code"><code>.flip {
+  animation: flip 1.2s infinite;
+}
+
+@keyframes flip {
+  50% {
+    transform: rotateY(180deg);
+  }
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <div class="section-heading">
+        <div><span class="index">04</span><h2>Bounce Grid</h2></div>
+        <span class="tag">CSS KEYFRAMES</span>
+      </div>
+      <div class="demo-stage">
+        <div class="grid bounce-grid" aria-label="Bounce grid animation">
+          <div class="tile bounce"></div><div class="tile bounce"></div><div class="tile bounce"></div>
+          <div class="tile bounce"></div><div class="tile bounce"></div><div class="tile bounce"></div>
+          <div class="tile bounce"></div><div class="tile bounce"></div><div class="tile bounce"></div>
+        </div>
+      </div>
+      <pre class="code"><code>.bounce {
+  animation: bounce 0.8s infinite;
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(-25px);
+  }
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <div class="section-heading">
+        <div><span class="index">05</span><h2>Mouse 3D Tilt</h2></div>
+        <span class="tag">INTERACTIVE</span>
+      </div>
+      <div class="demo-stage tilt-stage">
+        <div class="tilt" id="tiltGrid">
+          <div class="grid tilt-grid" aria-label="Move pointer over grid to tilt">
+            <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+            <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+            <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+          </div>
+        </div>
+        <span class="tilt-hint">MOVE YOUR POINTER</span>
+      </div>
+      <pre class="code"><code>.tilt {
+  perspective: 500px;
+}
+
+.tilt-grid {
+  transition: transform 0.2s;
+}</code></pre>
+    </section>
+
+    <footer>CSS Grid Animation · HTML / CSS / JavaScript</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
